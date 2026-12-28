@@ -1,3 +1,12 @@
+# OpenEtch: desktop PCB machine
+
+Fast, cheap, ~~quality~~ usable PCBs
+
+[![Mostly 3D printable PoC](openetch-preview.gif)](https://openscad.run/paulftw/openetch)
+
+[openscad.run project](https://openscad.run/paulftw/openetch)
+
+
 # 11 year quest to not wait 2 weeks per PCB
 
 <!-- intro -->
