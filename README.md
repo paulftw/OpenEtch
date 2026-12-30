@@ -1,8 +1,9 @@
 # OpenEtch: desktop PCB machine
 
-Fast, cheap, ~~quality~~ usable PCBs
+Fire and forget PCB etching machine
 
-[![Mostly 3D printable PoC](openscad-prototype.gif)](https://openscad.run/paulftw/openetch)
+
+[![Mostly 3D printable PoC](hardware-preview.gif)](https://openscad.run/paulftw/openetch)
 
 [openscad.run project](https://openscad.run/paulftw/openetch)
 
