@@ -27,11 +27,26 @@ module moving(drop, w, t) {
     translate([0, 0, hang - drop]) z_carriage();
 }
 
+module clamp_mates() {
+    plate();
+    lip();
+    plate_bolts();
+    translate([0, 0, hang]) z_carriage();
+}
+
 color("red") {
+    for (p = [[0, 0], [hook_lift / 2, 0], [hook_lift, 0], [hook_lift, 2.5], [hook_lift, 5]])
+        intersection() { translate([0, -p[1] - 0.01, p[0]]) lip(); plate(); }
+    intersection() { plate(); translate([0, 0.02, hang]) z_carriage(); }
     for (b = [[20, 0.4], [30, 1.6], [60, 1.6], [90, 1.6], [110, 1.6], [max_board_w, max_board_t]]) {
-        intersection() { clamps(b[0], b[1]); union() { plate(); translate([0, 0, hang]) z_carriage(); } }
-        intersection() { board(b[0], b[1], 0.03); union() { clamps(b[0], b[1]); plate(); } }
+        for (up = [0, clamp_lift]) intersection() { clamps(b[0], b[1], up); clamp_mates(); }
+        intersection() { board(b[0], b[1], 0.03); union() { clamps(b[0], b[1]); plate(); lip(); } }
     }
+    for (i = [0 : right_n - 1], p = [[0.5, 0], [1, 0], [1, 4], [1, 9]])
+        intersection() {
+            translate([0, -p[1], 0]) key_clamp(i, clamp_lift + p[0] * key_rise);
+            clamp_mates();
+        }
     for (b = [[20, 0.4], [max_board_w, max_board_t]], d = [0, 60, 100, z_travel])
         intersection() {
             moving(d, b[0], b[1]);

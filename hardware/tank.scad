@@ -3,7 +3,7 @@ include <config.scad>
 module tank() {
     h = tank_rim_z - tank_floor_z;
     out = [tank_in[0] + 2 * tank_wall, tank_in[1] + 2 * tank_wall];
-    color(c_petg, 0.6) translate([0, tank_y, tank_floor_z]) difference() {
+    color("#4a9fd8", 0.6) translate([0, tank_y, tank_floor_z]) difference() {
         union() {
             translate([-out[0] / 2, -out[1] / 2, -tank_wall]) cube([out[0], out[1], h + tank_wall]);
             translate([-out[0] / 2, -30, -tank_wall]) cube([out[0], 60, tank_wall]);

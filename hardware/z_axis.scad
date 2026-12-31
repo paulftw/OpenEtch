@@ -5,17 +5,17 @@ use <bushing.scad>
 module z_carriage() {
     tower = 24;
     belt_clamp_z = 30;
-    rail_w = 158;
     color(c_print) difference() {
         union() {
             for (s = [-1, 1]) translate([s * z_rod_x - tower / 2, platform_y[1], 0])
                 cube([tower, z_rod_y + 11 - platform_y[1], z_car_h]);
             translate([-z_rod_x, z_rod_y + 3, 0]) cube([2 * z_rod_x, 8, z_car_h]);
-            translate([-rail_w / 2, platform_y[1], 0]) cube([rail_w, 10, 14]);
+            translate([-rib_w / 2, platform_y[1] + rib_h + 0.1, 0]) cube([rib_w, 4.4, 18]);
             translate([1, z_rod_y + 10, belt_clamp_z - 8]) cube([11, z_belt_y + 4 - z_rod_y - 10, 16]);
         }
         for (s = [-1, 1]) translate([s * z_rod_x, z_rod_y, 0]) bushing_bore(z_car_h);
-        translate([-rail_w / 2 - 1, platform_y[1] - 1, clamp_z - hang - 3.7]) cube([rail_w + 2, 4.4, 7.4]);
+        translate([-rib_w / 2 - 1, platform_y[1] - 1, -1]) cube([rib_w + 2, rib_h + 1.1, clamp_z - hang + rib_z + 1.3]);
+        for (x = key_x) translate([x - key_d / 2, platform_y[1] - 1, clamp_z - hang]) cube([key_d, rib_h + 1.1, key_rise + key_d / 2 + 0.5]);
         for (s = [-1, 1], z = z_plate_bolts) translate([s * z_rod_x, platform_y[1], z]) rotate([90, 0, 0]) insert_hole(F1BM4, 2);
     }
     for (s = [-1, 1], z = z_plate_bolts) translate([s * z_rod_x, platform_y[1], z]) rotate([90, 0, 0]) insert(F1BM4);
